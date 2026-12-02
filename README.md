@@ -1,8 +1,6 @@
 # 🎓 Kampüs Etkinlikleri
 
-**Web Teknolojileri ve Programlama 
-
-Kampüs içindeki seminer, atölye ve söyleşilerin listelenebildiği, etkinlik detaylarının görüntülenebildiği ve etkinlik formlarının kullanılabildiği web uygulamasının HTML iskeleti.
+Kampüs içindeki seminer, atölye ve söyleşilerin listelenebildiği, etkinlik detaylarının görüntülenebildiği ve etkinlik formlarının kullanılabildiği web uygulaması.
 
 Bu proje, Web Teknolojileri ve Programlama dersi kapsamında geliştirilmiştir.
 
@@ -18,7 +16,11 @@ Projeyi bilgisayarınıza indirmek için:
 git clone https://github.com/berkankublay8-sketch/kampus-etkinlik.git
 ```
 
-Ardından `` klasöründeki `index.html` dosyasını tarayıcınızda açabilirsiniz.
+Ön yüzün yerel kurulum adımları için [frontend README](frontend/README.md) dosyasına bakın.
+
+## Sprint 10 · Kayıt, giriş ve JWT
+
+API kurulumu, ortam değişkenleri ve Postman ile Newman adımları [backend README](backend/README.md) dosyasındadır.
 
 ## 👨‍💻 Geliştirici
 

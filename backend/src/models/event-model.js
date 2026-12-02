@@ -2,6 +2,7 @@ import mongoose from "mongoose";
 import { formatDate, parseDate } from "../utils/date.js";
 
 const eventSchema = new mongoose.Schema({
+  owner: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
   title: { type: String, required: true, trim: true, minlength: 3, maxlength: 100 },
   category: { type: String, required: true, enum: ["Seminer", "Atölye", "Söyleşi", "Yarışma"] },
   capacity: { type: Number, min: 0, default: 0 },

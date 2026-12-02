@@ -3,7 +3,7 @@ import { Event } from "../models/event-model.js";
 import { todayStart } from "../utils/date.js";
 
 const eventFields = ["title", "category", "capacity", "date", "time", "location", "description"];
-const protectedFields = ["_id", "createdAt", "updatedAt", "__v"];
+const protectedFields = ["_id", "owner", "createdAt", "updatedAt", "__v"];
 
 function notFound(res) {
   return res.status(404).json({ error: { message: "Event not found" } });
@@ -62,7 +62,7 @@ export async function getEventById(req, res, next) {
 export async function createEvent(req, res, next) {
   try {
     const { title, category, capacity, date, time, location, description } = req.body ?? {};
-    const event = await Event.create({ title, category, capacity, date, time, location, description });
+    const event = await Event.create({ title, category, capacity, date, time, location, description, owner: req.user.id });
     res.status(201).json(event);
   } catch (error) {
     handleWriteError(error, res, next);
@@ -73,6 +73,11 @@ export async function updateEvent(req, res, next) {
   try {
     const { id } = req.params;
     if (!mongoose.isValidObjectId(id)) return notFound(res);
+    const event = await Event.findById(id);
+    if (!event) return notFound(res);
+    if (event.owner?.toString() !== req.user.id) {
+      return res.status(403).json({ error: { message: "Forbidden" } });
+    }
     const body = req.body ?? {};
     if (typeof body !== "object" || Array.isArray(body)) {
       return badRequest(res, "Body must be a JSON object");
@@ -85,12 +90,12 @@ export async function updateEvent(req, res, next) {
     if (protectedKeys.length) return badRequest(res, protectedKeys.join(", ") + " cannot be changed");
     if (keys.some((key) => !eventFields.includes(key))) return badRequest(res, "Unknown event field");
 
-    const event = await Event.findByIdAndUpdate(id, { $set: body }, {
+    const updated = await Event.findByIdAndUpdate(id, { $set: body }, {
       returnDocument: "after",
       runValidators: true,
     });
-    if (!event) return notFound(res);
-    res.json(event);
+    if (!updated) return notFound(res);
+    res.json(updated);
   } catch (error) {
     handleWriteError(error, res, next);
   }
@@ -99,7 +104,12 @@ export async function updateEvent(req, res, next) {
 export async function deleteEvent(req, res, next) {
   try {
     const { id } = req.params;
-    if (!mongoose.isValidObjectId(id) || !(await Event.findByIdAndDelete(id))) return notFound(res);
+    const event = mongoose.isValidObjectId(id) ? await Event.findById(id) : null;
+    if (!event) return notFound(res);
+    if (event.owner?.toString() !== req.user.id) {
+      return res.status(403).json({ error: { message: "Forbidden" } });
+    }
+    await Event.findByIdAndDelete(id);
     res.status(204).end();
   } catch (error) {
     next(error);
