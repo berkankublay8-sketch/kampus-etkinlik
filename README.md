@@ -16,6 +16,12 @@ Projeyi bilgisayarınıza indirmek için:
 git clone https://github.com/berkankublay8-sketch/kampus-etkinlik.git
 ```
 
+## Vercel demosu
+
+[Kampüs Etkinlikleri — Vercel](https://berkankublay-frontend.vercel.app/)
+
+Canlı demoda etkinlik verileri şu anda yüklenmiyor. Sprint 11’i çalıştırmak için yukarıdaki yerel kurulum rehberini izleyin.
+
 ## Sprint 10 · Kayıt, giriş ve JWT
 
 API kurulumu, ortam değişkenleri ve Postman ile Newman adımları [backend README](backend/README.md) dosyasındadır.
