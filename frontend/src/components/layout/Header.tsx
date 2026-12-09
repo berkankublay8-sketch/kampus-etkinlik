@@ -1,14 +1,12 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { useEvents } from "../../context/EventsContext";
-import { findEventById } from "../../utils/filter-events";
 
 interface HeaderContent {
   title: string;
   subtitle?: string;
 }
 
-function getHeaderContent(pathname: string, events: ReturnType<typeof useEvents>["events"]): HeaderContent {
+function getHeaderContent(pathname: string): HeaderContent {
   if (pathname === "/") {
     return {
       title: "Kampüs Etkinlikleri",
@@ -19,24 +17,16 @@ function getHeaderContent(pathname: string, events: ReturnType<typeof useEvents>
   if (pathname === "/events") {
     return {
       title: "Tüm Etkinlikler",
-      subtitle: "Ekim ayında kampüste düzenlenen etkinlikler.",
+      subtitle: "Kampüste düzenlenen etkinlikleri keşfedin.",
     };
   }
 
-  const detailMatch = pathname.match(/^\/events\/([^/]+)$/);
-  if (detailMatch) {
-    const event = findEventById(events, decodeURIComponent(detailMatch[1]));
-    return { title: event?.title ?? "Sayfa bulunamadı" };
-  }
+  if (/^\/events\/[^/]+$/.test(pathname)) return { title: "Etkinlik Detayı" };
 
   if (pathname === "/admin") return { title: "Etkinlik Yönetimi" };
   if (pathname === "/admin/new") return { title: "Etkinlik Ekle" };
 
-  const editMatch = pathname.match(/^\/admin\/([^/]+)\/edit$/);
-  if (editMatch) {
-    const event = findEventById(events, decodeURIComponent(editMatch[1]));
-    return { title: event ? "Etkinlik Güncelle" : "Sayfa bulunamadı" };
-  }
+  if (/^\/admin\/[^/]+\/edit$/.test(pathname)) return { title: "Etkinlik Güncelle" };
 
   if (pathname === "/login") return { title: "Giriş Yap" };
   if (pathname === "/register") return { title: "Kayıt Ol" };
@@ -47,8 +37,7 @@ function getHeaderContent(pathname: string, events: ReturnType<typeof useEvents>
 
 function Header() {
   const { pathname } = useLocation();
-  const { events } = useEvents();
-  const { title, subtitle } = getHeaderContent(pathname, events);
+  const { title, subtitle } = getHeaderContent(pathname);
 
   useEffect(() => {
     document.title =

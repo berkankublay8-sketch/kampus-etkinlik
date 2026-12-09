@@ -22,8 +22,8 @@ function AddEventPage() {
       <EventForm
         initialData={emptyForm}
         submitText="Kaydet"
-        onSubmit={(data) => {
-          addEvent(data);
+        onSubmit={async (data) => {
+          await addEvent(data);
           navigate("/admin");
         }}
       />

@@ -5,7 +5,11 @@ import authRoutes from "./routes/auth-routes.js";
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+  origin(origin, callback) {
+    callback(null, Boolean(origin && origin === process.env.CORS_ORIGIN));
+  },
+}));
 app.use(express.json());
 
 // Sprint 7: Sunucu calisiyor mu?

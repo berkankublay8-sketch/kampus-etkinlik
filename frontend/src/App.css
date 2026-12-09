@@ -46,6 +46,9 @@ button, input, select, textarea { font: inherit; }
 .menu a { color: var(--renk-kart); text-decoration: none; padding: var(--bosluk-s); border-radius: calc(var(--kose) / 2); }
 .menu a:hover { text-decoration: underline; }
 .menu a[aria-current="page"] { background-color: var(--renk-kart); color: var(--renk-ana); text-decoration: none; }
+.menu span { color: var(--renk-kart); padding: var(--bosluk-s); font-weight: 700; overflow-wrap: anywhere; }
+.menu button { background-color: var(--renk-kart); color: var(--renk-ana); }
+button:disabled { opacity: 0.65; cursor: not-allowed; }
 
 main { padding-top: var(--bosluk-l); padding-bottom: var(--bosluk-l); min-height: 65vh; }
 main a { color: var(--renk-ana); }

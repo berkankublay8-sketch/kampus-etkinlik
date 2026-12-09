@@ -1,26 +1,25 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
-import { events as initialEvents } from "../data/events";
-import type {
-  CampusEvent,
-  Category,
-  EventFormData,
-} from "../types/campus-event";
-import { fromInputDate } from "../utils/format-date";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import * as service from "../api/event-service";
+import { getErrorMessage } from "../api/client";
+import type { CampusEvent, EventFormData, EventPayload } from "../types/campus-event";
+import { fromInputDate, toInputDate } from "../utils/format-date";
 
 interface EventsContextValue {
   events: CampusEvent[];
-  addEvent: (data: EventFormData) => void;
-  updateEvent: (id: string, data: EventFormData) => void;
-  deleteEvent: (id: string) => void;
+  loading: boolean;
+  error: string;
+  addEvent: (data: EventFormData) => Promise<void>;
+  updateEvent: (id: string, data: EventFormData) => Promise<void>;
+  deleteEvent: (id: string) => Promise<void>;
 }
 
 const EventsContext = createContext<EventsContextValue | null>(null);
 
-function toEvent(id: string, data: EventFormData): CampusEvent {
+function toEventPayload(data: EventFormData): EventPayload {
+  if (!data.category) throw new Error("Bir kategori seçin.");
   return {
-    id,
     title: data.title.trim(),
-    category: data.category as Category,
+    category: data.category,
     date: fromInputDate(data.date),
     time: data.time,
     location: data.location.trim(),
@@ -29,41 +28,67 @@ function toEvent(id: string, data: EventFormData): CampusEvent {
   };
 }
 
+function applyChange(events: CampusEvent[], id: string, event: CampusEvent | null) {
+  const result = events.filter((item) => item._id !== id);
+  if (event) result.push(event);
+  return result.sort((left, right) => toInputDate(left.date).localeCompare(toInputDate(right.date)));
+}
+
 export function EventsProvider({ children }: { children: ReactNode }) {
-  const [events, setEvents] = useState<CampusEvent[]>(initialEvents);
+  const [events, setEvents] = useState<CampusEvent[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  // A write can finish while the initial list is still on its way.
+  const pendingChanges = useRef<Map<string, CampusEvent | null> | null>(new Map());
 
-  function addEvent(data: EventFormData): void {
-    setEvents((current) => [
-      ...current,
-      toEvent(`event-${Date.now()}`, data),
-    ]);
+  useEffect(() => {
+    const controller = new AbortController();
+    service.getEvents({}, controller.signal)
+      .then((items) => {
+        if (controller.signal.aborted) return;
+        for (const [id, event] of pendingChanges.current ?? []) items = applyChange(items, id, event);
+        setEvents(items);
+      })
+      .catch((reason: unknown) => {
+        if (!controller.signal.aborted) setError(getErrorMessage(reason));
+      })
+      .finally(() => {
+        if (controller.signal.aborted) return;
+        pendingChanges.current = null;
+        setLoading(false);
+      });
+    return () => controller.abort();
+  }, []);
+
+  function recordChange(id: string, event: CampusEvent | null) {
+    pendingChanges.current?.set(id, event);
+    setEvents((current) => applyChange(current, id, event));
   }
 
-  function updateEvent(id: string, data: EventFormData): void {
-    setEvents((current) =>
-      current.map((event) =>
-        event.id === id
-          ? { ...toEvent(id, data), image: event.image }
-          : event,
-      ),
-    );
+  async function addEvent(data: EventFormData) {
+    const event = await service.createEvent(toEventPayload(data));
+    recordChange(event._id, event);
   }
 
-  function deleteEvent(id: string): void {
-    setEvents((current) => current.filter((event) => event.id !== id));
+  async function updateEvent(id: string, data: EventFormData) {
+    const event = await service.updateEvent(id, toEventPayload(data));
+    recordChange(id, event);
+  }
+
+  async function deleteEvent(id: string) {
+    await service.deleteEvent(id);
+    recordChange(id, null);
   }
 
   return (
-    <EventsContext.Provider value={{ events, addEvent, updateEvent, deleteEvent }}>
+    <EventsContext.Provider value={{ events, loading, error, addEvent, updateEvent, deleteEvent }}>
       {children}
     </EventsContext.Provider>
   );
 }
 
-export function useEvents(): EventsContextValue {
+export function useEvents() {
   const value = useContext(EventsContext);
-  if (value === null) {
-    throw new Error("EventsProvider yok");
-  }
+  if (!value) throw new Error("EventsProvider yok");
   return value;
 }

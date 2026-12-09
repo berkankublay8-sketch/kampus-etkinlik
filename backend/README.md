@@ -15,30 +15,23 @@ Sprint 8 veritabanını kullanmaya devam ediyorsanız, sunucuyu başlatmadan ön
 
 **Yalnızca örnek veriyle sıfırlamak istediğiniz veritabanında** `npm run seed` çalıştırın. Komut, seçili veritabanının kullanıcılarını ve etkinliklerini temizler; rastgele parolası hash olarak saklanan bir örnek kullanıcıyla altı örnek etkinlik ekler. Mevcut kayıtları korumak istiyorsanız seed komutunu çalıştırmayın. Sunucuyu `npm run dev` ile başlatın.
 
-## Herkese açık etkinlik istekleri
+## API istekleri ve erişim
 
-Hata yanıtları `{ "error": { "message": "..." } }` biçimindedir.
+| İstek | Erişim | Başarılı yanıt | Beklenen hatalar |
+| --- | --- | --- | --- |
+| `GET /health` | Herkese açık | `200` · Sunucu durumu ve öğrenci numarası | — |
+| `POST /auth/register` | Herkese açık | `201` · `{ _id, name, email }` | `400` eksik alan veya kısa parola · `409` kayıtlı e-posta |
+| `POST /auth/login` | Herkese açık | `200` · `{ token, user }` | `401` yanlış parola veya kayıtsız e-posta |
+| `GET /auth/me` | Bearer token | `200` · Oturumdaki kullanıcının `{ _id, name, email }` bilgileri | `401` eksik veya geçersiz token |
+| `GET /events` | Herkese açık | `200` · Tarihe göre sıralanan etkinlikler | — |
+| `GET /events?search=atölye&category=Atölye` | Herkese açık | `200` · Başlık ve kategoriye göre filtrelenen etkinlikler | — |
+| `GET /events/upcoming` | Herkese açık | `200` · Bugün ve sonrasındaki etkinlikler, tarih ve saat sırasıyla | — |
+| `GET /events/:id` | Herkese açık | `200` · Tek etkinlik | `404` geçersiz veya bulunmayan kimlik |
+| `POST /events` | Bearer token | `201` · Kaydedilen etkinlik. `owner` token sahibinin kimliğidir | `400` geçersiz veri · `401` eksik veya geçersiz token |
+| `PATCH /events/:id` | Bearer token ve etkinlik sahipliği | `200` · Güncellenen etkinlik | `400` geçersiz veri · `401` eksik veya geçersiz token · `403` başkasının etkinliği · `404` geçersiz veya bulunmayan kimlik |
+| `DELETE /events/:id` | Bearer token ve etkinlik sahipliği | `204` · Boş yanıt | `401` eksik veya geçersiz token · `403` başkasının etkinliği · `404` geçersiz veya bulunmayan kimlik |
 
-| İstek | Başarı | İstemci hatası |
-| --- | --- | --- |
-| `GET /health` | 200, hizmet durumu ve öğrenci numarası | — |
-| `GET /events` | 200, tarihe göre sıralı etkinlikler | — |
-| `GET /events?search=atölye&category=Atölye` | 200, başlık araması ve kategori filtresi birlikte uygulanır | — |
-| `GET /events/upcoming` | 200, bugün ve sonrasındaki etkinlikler, tarih ve saat sırasıyla | — |
-| `GET /events/:id` | 200, tek etkinlik | 404 |
-
-## Sprint 10: kayıt, giriş ve yetki
-
-| İstek | Başarı | İstemci hatası |
-| --- | --- | --- |
-| `POST /auth/register` | 201, `{ _id, name, email }` | eksik alan veya kısa parola 400; kayıtlı e-posta 409 |
-| `POST /auth/login` | 200, `{ token, user }` | yanlış parola veya kayıtlı olmayan e-posta 401 |
-| `GET /auth/me` | 200, `{ _id, name, email }` | token yoksa veya geçersizse 401 |
-| `POST /events` | 201, owner token sahibinin `_id` değeri | token yoksa 401; geçersiz veri 400 |
-| `PATCH /events/:id` | 200, güncellenen etkinlik | geçersiz veri 400; geçersiz veya eksik token 401; başkasının etkinliği 403; kayıt yoksa 404 |
-| `DELETE /events/:id` | 204 | token yoksa 401; başkasının etkinliği 403; kayıt yoksa 404 |
-
-Korumalı isteklerde `Authorization: Bearer <token>` başlığını gönderin. `GET /events`, `GET /events/:id`, arama ve yaklaşan etkinlikler herkese açıktır. Etkinlik `owner` alanı yalnızca doğrulanmış token'dan belirlenir. Kullanıcı yanıtlarında `passwordHash` bulunmaz.
+Korumalı isteklerde `Authorization: Bearer <token>` başlığını gönderin. Kullanıcı yanıtlarında `passwordHash` bulunmaz. Hata yanıtları `{ "error": { "message": "..." } }` biçimindedir.
 
 `PATCH` yalnızca gönderilen etkinlik alanlarını değiştirir. Boş gövde, geçersiz alan değeri veya korunan alanları değiştirme girişimi `400` döndürür.
 

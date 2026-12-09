@@ -1,7 +1,9 @@
-export type Category = "Seminer" | "Atölye" | "Söyleşi" | "Yarışma";
+export const categories = ["Seminer", "Atölye", "Söyleşi", "Yarışma"] as const;
+export type Category = (typeof categories)[number];
 
 export interface CampusEvent {
-  id: string;
+  _id: string;
+  owner: string;
   title: string;
   category: Category;
   capacity: number;
@@ -9,8 +11,9 @@ export interface CampusEvent {
   time: string;
   location: string;
   description: string;
-  image?: string;
 }
+
+export type EventPayload = Omit<CampusEvent, "_id" | "owner">;
 
 export interface EventFormData {
   title: string;

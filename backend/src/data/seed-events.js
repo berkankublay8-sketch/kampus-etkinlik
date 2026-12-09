@@ -1,6 +1,6 @@
 export const seedEvents = [
   {
-    title: "Berkan ile Kariyer Rotası 2026",
+    title: "Kariyer Günleri 2026",
     category: "Seminer",
     capacity: 120,
     date: "12-10-2026",
@@ -9,7 +9,7 @@ export const seedEvents = [
     description: "Bilgisayar mühendisliği mezunlarının staj, ilk iş ve teknik mülakat deneyimlerini paylaştığı buluşma.",
   },
   {
-    title: "Robotik Atölyesi: Çizgi İzleyen Araç",
+    title: "Robotik Atölyesi",
     category: "Atölye",
     capacity: 30,
     date: "20-10-2026",
@@ -18,7 +18,7 @@ export const seedEvents = [
     description: "Arduino, kızılötesi sensör ve motor sürücü kullanarak kendi çizgi izleyen aracımızı tasarlıyoruz.",
   },
   {
-    title: "Siber Güvenlikte İlk Adımlar",
+    title: "Siber Güvenlik Söyleşisi",
     category: "Söyleşi",
     capacity: 100,
     date: "08-12-2026",
@@ -27,7 +27,7 @@ export const seedEvents = [
     description: "Ağ güvenliği, etik hackerlık ve güvenlik alanında kariyere başlangıç konularını örneklerle konuşuyoruz.",
   },
   {
-    title: "Üretken Yapay Zekâ Uygulamaları",
+    title: "Yapay Zeka Semineri",
     category: "Seminer",
     capacity: 150,
     date: "17-12-2026",
@@ -36,7 +36,7 @@ export const seedEvents = [
     description: "Üretken yapay zekânın yazılım geliştirme süreçlerinde güvenilir ve verimli kullanımı ele alınıyor.",
   },
   {
-    title: "Web Arayüz Tasarım Atölyesi",
+    title: "Web Tasarım Atölyesi",
     category: "Atölye",
     capacity: 25,
     date: "10-11-2026",
@@ -45,7 +45,7 @@ export const seedEvents = [
     description: "HTML, CSS ve erişilebilir bileşenlerle duyarlı bir kampüs etkinliği kartı oluşturuyoruz.",
   },
   {
-    title: "Yazılım Geliştirici Kariyer Sohbeti",
+    title: "Yazılım Kariyeri Söyleşisi",
     category: "Söyleşi",
     capacity: 90,
     date: "01-12-2026",

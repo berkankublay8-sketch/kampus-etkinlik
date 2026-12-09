@@ -1,9 +1,8 @@
-import type { Category } from "../../types/campus-event";
+import { categories, type Category } from "../../types/campus-event";
 
 interface EventFilterProps {
   searchText: string;
   category: Category | "";
-  categories: Category[];
   onSearchChange: (value: string) => void;
   onCategoryChange: (value: Category | "") => void;
 }
@@ -11,7 +10,6 @@ interface EventFilterProps {
 function EventFilter({
   searchText,
   category,
-  categories,
   onSearchChange,
   onCategoryChange,
 }: EventFilterProps) {
