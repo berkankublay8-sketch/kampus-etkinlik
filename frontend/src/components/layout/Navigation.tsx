@@ -19,8 +19,10 @@ function Navigation() {
       {!loading && (user ? (
         <>
           <NavLink to="/admin">Yönetim</NavLink>
-          <span>{user.name}</span>
-          <button type="button" onClick={() => { logout(); navigate("/"); }}>Çıkış</button>
+          <div className="menu-oturum">
+            <span>{user.name}</span>
+            <button type="button" onClick={() => { logout(); navigate("/"); }}>Çıkış</button>
+          </div>
         </>
       ) : (
         <>
