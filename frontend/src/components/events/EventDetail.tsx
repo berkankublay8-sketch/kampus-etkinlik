@@ -11,7 +11,7 @@ function EventDetail({ event, canEdit }: EventDetailProps) {
   return (
     <>
         <section className="etkinlik-kunye">
-          <h2>{event.title}</h2>
+          <h2>Etkinlik Künyesi</h2>
           <dl>
             <dt>Tarih</dt>
             <dd>{formatDate(event.date)}, {event.time}</dd>

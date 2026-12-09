@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
-interface HeaderContent {
+export interface HeaderContent {
   title: string;
   subtitle?: string;
 }
@@ -35,9 +35,9 @@ function getHeaderContent(pathname: string): HeaderContent {
   return { title: "Sayfa bulunamadı" };
 }
 
-function Header() {
+function Header({ content }: { content?: HeaderContent }) {
   const { pathname } = useLocation();
-  const { title, subtitle } = getHeaderContent(pathname);
+  const { title, subtitle } = content ?? getHeaderContent(pathname);
 
   useEffect(() => {
     document.title =

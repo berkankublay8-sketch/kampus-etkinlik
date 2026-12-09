@@ -4,19 +4,17 @@ Kampüs içindeki seminer, atölye ve söyleşilerin listelenebildiği, etkinlik
 
 Bu proje, Web Teknolojileri ve Programlama dersi kapsamında geliştirilmiştir.
 
-## 🌐 Canlı Demo
+## Sprint 11 · Frontend ve backend
 
-🚀 [Kampüs Etkinlikleri — Canlı Site](https://kampus-etkinlik-lvmg.vercel.app)
+Projeyi yerelde iki terminalde çalıştırın. Kurulum, ortam değişkenleri ve sayfa adresleri [Sprint 11 kurulum rehberinde](frontend/README.md) yer alır.
 
-## 💻 Yerel Kurulum
+## Yerel kurulum
 
 Projeyi bilgisayarınıza indirmek için:
 
 ```bash
 git clone https://github.com/berkankublay8-sketch/kampus-etkinlik.git
 ```
-
-Ön yüzün yerel kurulum adımları için [frontend README](frontend/README.md) dosyasına bakın.
 
 ## Sprint 10 · Kayıt, giriş ve JWT
 

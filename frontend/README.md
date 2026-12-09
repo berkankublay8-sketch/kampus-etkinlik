@@ -1,5 +1,3 @@
-https://berkankublay-frontend.vercel.app
-
 # Kampüs Etkinlikleri — Sprint 11
 
 ## Yerel kurulum
